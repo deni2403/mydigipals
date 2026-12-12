@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Brand tokens mydigipals — ubah di sini untuk mengganti warna di seluruh situs */
+@theme {
+  --color-brand-50: #f2f0ff;
+  --color-brand-100: #e4e0ff;
+  --color-brand-200: #cbc3ff;
+  --color-brand-500: #6c5ce7;
+  --color-brand-600: #5a48d6;
+  --color-brand-700: #4a3bb8;
+  --color-brand-900: #211a5a;
+  --color-accent-300: #ffd08a;
+  --color-accent-400: #ffb84d;
+  --color-accent-500: #ff9f1c;
+  --color-ink: #17163a;
+  --color-muted: #5b5a78;
+  --color-line: #e6e4f5;
+  --color-surface: #faf9ff;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-brand-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
