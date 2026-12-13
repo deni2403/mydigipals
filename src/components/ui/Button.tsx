@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "accent";
+type Variant = "primary" | "secondary";
 
 interface ButtonProps {
   href: string;
@@ -11,13 +11,15 @@ interface ButtonProps {
 }
 
 const base =
-  "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600";
+  "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700",
+  // Tombol utama: neon dengan teks void dan cahaya lembut.
+  primary:
+    "bg-neon text-void shadow-glow-neon hover:bg-neon/90 focus-visible:outline-neon",
+  // Tombol kedua: outline cyan, menyala saat hover.
   secondary:
-    "border border-brand-200 bg-white text-brand-700 hover:bg-brand-50",
-  accent: "bg-accent-400 text-brand-900 hover:bg-accent-300",
+    "border border-neon-cyan/50 text-neon-cyan hover:bg-neon-cyan/10 hover:shadow-glow-cyan focus-visible:outline-neon-cyan",
 };
 
 /** Link bergaya tombol. Path internal ("/...") memakai next/link, selainnya <a>. */

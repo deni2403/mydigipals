@@ -32,22 +32,20 @@ export function ArticleLayout({
       <Container className="max-w-3xl">
         <Link
           href={backHref}
-          className="text-sm font-medium text-brand-600 hover:text-brand-700"
+          className="text-sm font-medium text-neon-cyan hover:text-neon"
         >
           &larr; {backLabel}
         </Link>
 
         <header className="mt-6">
-          <div className="text-sm font-semibold uppercase tracking-wider text-brand-600">
-            {eyebrow}
-          </div>
+          <div className="eyebrow">{eyebrow}</div>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
             {title}
           </h1>
           <p className="mt-4 text-lg text-muted">{summary}</p>
         </header>
 
-        <div className="relative mt-8 aspect-[1200/630] overflow-hidden rounded-2xl bg-brand-50">
+        <div className="relative mt-8 aspect-1200/630 overflow-hidden rounded-2xl border border-line bg-surface">
           <Image
             src={cover}
             alt={coverAlt}
@@ -58,7 +56,8 @@ export function ArticleLayout({
           />
         </div>
 
-        <div className="prose prose-lg mt-10 max-w-none prose-headings:tracking-tight prose-headings:text-ink prose-a:text-brand-600 prose-a:no-underline hover:prose-a:underline">
+        {/* prose-invert: warna tipografi MDX untuk latar gelap. */}
+        <div className="prose prose-lg prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-headings:text-ink prose-p:text-muted prose-li:text-muted prose-strong:text-ink prose-a:text-neon prose-a:no-underline hover:prose-a:underline marker:text-neon-cyan">
           {children}
         </div>
       </Container>

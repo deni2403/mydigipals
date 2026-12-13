@@ -31,7 +31,7 @@ export default function ServicesPage() {
               <ul className="mt-5 space-y-2 text-sm text-ink">
                 {service.points.map((point) => (
                   <li key={point} className="flex gap-2">
-                    <span aria-hidden="true" className="text-brand-600">
+                    <span aria-hidden="true" className="text-neon-cyan">
                       &#10003;
                     </span>
                     {point}
@@ -42,7 +42,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-3xl bg-brand-50 px-6 py-10 text-center">
+        <div className="mt-14 rounded-3xl border border-line bg-surface px-6 py-10 text-center">
           <h2 className="text-2xl font-bold text-ink">
             Not sure what you need?
           </h2>

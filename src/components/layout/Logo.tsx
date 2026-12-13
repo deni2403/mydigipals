@@ -6,20 +6,12 @@ export function Logo() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-2 text-lg font-bold tracking-tight text-ink"
+      className="flex items-center gap-2 text-lg font-bold tracking-tight text-ivory"
       aria-label={`${site.name} - home`}
     >
-      <svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="var(--color-brand-600)" />
-        <circle
-          cx="21"
-          cy="12"
-          r="10"
-          fill="var(--color-accent-400)"
-          fillOpacity="0.9"
-        />
-      </svg>
-      {site.name}
+      <span>
+        mydigi<span className="text-sun">pals</span>
+      </span>
     </Link>
   );
 }
