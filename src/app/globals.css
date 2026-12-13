@@ -1,29 +1,29 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Brand tokens mydigipals — ubah di sini untuk mengganti warna di seluruh situs */
+/*
+ * Token warna mydigipals (tema neon) — ubah di sini untuk mengganti warna di seluruh situs.
+ *
+ * Aturan pakai:
+ * - Teks di atas neon / neon-cyan selalu pakai `void` (bukan putih).
+ * - Neon = aksen utama (tombol utama, penanda aktif, kata yang disorot).
+ *   Neon-cyan = aksen kedua, dipakai tipis-tipis (eyebrow, tombol outline, grid).
+ * - Pakai token semantik (ink, muted, line, surface) untuk teks, garis, dan kartu,
+ *   supaya halaman otomatis ikut kalau palet diganti.
+ */
 @theme {
-  --color-brand-50: #f2f0ff;
-  --color-brand-100: #e4e0ff;
-  --color-brand-200: #cbc3ff;
-  --color-brand-500: #6c5ce7;
-  --color-brand-600: #5a48d6;
-  --color-brand-700: #4a3bb8;
-  --color-brand-900: #211a5a;
-  --color-accent-300: #ffd08a;
-  --color-accent-400: #ffb84d;
-  --color-accent-500: #ff9f1c;
-  --color-ink: #17163a;
-  --color-muted: #5b5a78;
-  --color-line: #e6e4f5;
-  --color-surface: #faf9ff;
+  /* Palet dasar */
+  --color-void: #0e0e1a; /* latar utama situs */
+  --color-ivory: #fafaf7; /* putih hangat, warna teks utama */
+  --color-neon: #ffd045; /* kuning-oranye neon, hue dekat dengan "pals" di logo */
+  --color-neon-cyan: #3df2ff; /* aksen kedua */
+  --color-sun: #ffd166; /* kuning asli logo, hanya untuk wordmark "pals" */
 
-  /* Warna logo — dipakai di header & footer.
-     navy  : background gelap
-     sun   : penanda aktif / tombol utama (teks di atasnya pakai navy)
-     ivory : teks di atas navy (jangan dipakai sebagai teks di atas sun) */
-  --color-navy: #242438;  --color-sun: #ffd166;
-  --color-ivory: #fafaf7;
+  /* Token semantik (di atas latar void) */
+  --color-ink: var(--color-ivory); /* teks utama & judul */
+  --color-muted: #b0b0bc; /* teks sekunder (≈ ivory 70%) */
+  --color-line: #2a2a3a; /* garis & border kartu (≈ ivory 12%) */
+  --color-surface: #161624; /* latar terangkat: kartu & section selang-seling */
 }
 
 @theme inline {
@@ -31,30 +31,77 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* Hero homepage: dua cahaya kuning diagonal (kanan atas kuat, kiri tengah lembut) di atas ivory. */
-@utility bg-hero-glow {
-  background-color: var(--color-ivory);
+/* --- Efek tema neon --- */
+
+/* Latar hero & header halaman: void dengan cahaya kuning (kanan atas) dan cyan (kiri tengah).
+   Cahaya cyan sengaja memudar sebelum batas bawah supaya tidak terpotong tajam. */
+@utility bg-neon-hero {
+  background-color: var(--color-void);
   background-image:
     radial-gradient(
-      ellipse 60% 90% at 100% 0%,
-      color-mix(in oklab, var(--color-sun) 50%, transparent),
+      ellipse 55% 80% at 100% 0%,
+      color-mix(in oklab, var(--color-neon) 16%, transparent),
       transparent 70%
     ),
     radial-gradient(
       ellipse 35% 45% at 0% 55%,
-      color-mix(in oklab, var(--color-sun) 22%, transparent),
+      color-mix(in oklab, var(--color-neon-cyan) 11%, transparent),
       transparent 70%
     );
 }
 
-/* Grid titik navy tipis yang memudar ke pinggir: nuansa "digital" di belakang teks hero. */
-@utility bg-dot-grid {
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--color-navy) 14%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 65% 70% at 60% 35%, black, transparent);
+/* Grid garis cyan tipis yang memudar ke pinggir, seperti layar/blueprint digital. */
+@utility bg-neon-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--color-neon-cyan) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-neon-cyan) 12%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 75% at 55% 40%, black, transparent);
+}
+
+/* Garis neon tipis yang menyala, sebagai pemisah antar bagian.
+   Intensitas cahaya (divider, teks, tombol) sengaja lembut supaya tidak silau. */
+@utility neon-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-neon), var(--color-neon-cyan), transparent);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--color-neon) 40%, transparent);
+}
+
+@utility text-glow-neon {
+  text-shadow:
+    0 0 12px color-mix(in oklab, var(--color-neon) 35%, transparent),
+    0 0 28px color-mix(in oklab, var(--color-neon) 18%, transparent);
+}
+
+@utility shadow-glow-neon {
+  box-shadow: 0 0 20px -6px color-mix(in oklab, var(--color-neon) 45%, transparent);
+}
+
+@utility shadow-glow-cyan {
+  box-shadow: 0 0 28px -6px color-mix(in oklab, var(--color-neon-cyan) 38%, transparent);
+}
+
+/* Teks kecil di atas judul: huruf kapital cyan dengan garis neon pendek di depannya. */
+@utility eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-neon-cyan);
+
+  &::before {
+    content: "";
+    flex: none;
+    height: 2px;
+    width: 1.5rem;
+    border-radius: 9999px;
+    background: var(--color-neon);
+    box-shadow: 0 0 20px -6px color-mix(in oklab, var(--color-neon) 45%, transparent);
+  }
 }
 
 html {
@@ -62,14 +109,14 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-void);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
 ::selection {
-  background: var(--color-brand-200);
-  color: var(--color-brand-900);
+  background: var(--color-neon);
+  color: var(--color-void);
 }
 
 @media (prefers-reduced-motion: reduce) {

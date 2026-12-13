@@ -3,21 +3,23 @@ import { Logo } from "@/components/layout/Logo";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/lib/site";
 
-const linkClass = "text-ivory/70 transition-colors hover:text-ivory";
+const linkClass = "text-muted transition-colors hover:text-ink";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-ivory/10 bg-navy">
+    <footer className="relative mt-auto bg-void">
+      {/* Garis neon di atas footer, sepadan dengan garis di bawah header. */}
+      <div aria-hidden="true" className="neon-divider absolute inset-x-0 top-0" />
       <Container className="grid gap-10 py-12 sm:grid-cols-3">
         <div>
           <Logo />
-          <p className="mt-3 max-w-xs text-sm text-ivory/70">
+          <p className="mt-3 max-w-xs text-sm text-muted">
             {site.description}
           </p>
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-semibold text-ivory">Explore</h2>
+          <h2 className="text-sm font-semibold text-ink">Explore</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {site.nav.map((item) => (
               <li key={item.href}>
@@ -30,7 +32,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold text-ivory">Get in touch</h2>
+          <h2 className="text-sm font-semibold text-ink">Get in touch</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <a href={`mailto:${site.contact.email}`} className={linkClass}>
@@ -53,7 +55,7 @@ export function Footer() {
         </div>
       </Container>
 
-      <div className="border-t border-ivory/10 py-5 text-center text-xs text-ivory/60">
+      <div className="border-t border-line py-5 text-center text-xs text-muted">
         &copy; {site.since} {site.name}. All rights reserved.
       </div>
     </footer>

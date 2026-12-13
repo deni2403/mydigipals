@@ -29,12 +29,12 @@ export function Header() {
   const linkClass = (href: string) =>
     `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
       isActive(pathname, href)
-        ? "bg-sun text-navy"
-        : "text-ivory/70 hover:bg-ivory/10 hover:text-ivory"
+        ? "bg-neon text-void"
+        : "text-muted hover:bg-ink/10 hover:text-ink"
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ivory/10 bg-navy backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-void backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
         <Logo />
 
@@ -53,7 +53,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ivory hover:bg-ivory/10 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/10 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -82,7 +82,7 @@ export function Header() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="border-t border-ivory/10 bg-navy md:hidden"
+          className="border-t border-line bg-void md:hidden"
         >
           <Container className="flex flex-col gap-1 py-3">
             {site.nav.map((item) => (

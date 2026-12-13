@@ -5,11 +5,16 @@ interface PageHeaderProps {
   description?: string;
 }
 
-/** Judul utama (h1) untuk halaman dalam. */
+/** Judul utama (h1) untuk halaman dalam, dengan latar neon seperti hero homepage. */
 export function PageHeader({ title, description }: PageHeaderProps) {
   return (
-    <div className="border-b border-line bg-gradient-to-b from-brand-50 to-white py-14 sm:py-20">
-      <Container>
+    <div className="relative overflow-hidden border-b border-line bg-neon-hero py-14 sm:py-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-neon-grid"
+      />
+      <div aria-hidden="true" className="neon-divider absolute inset-x-0 top-0" />
+      <Container className="relative">
         <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-ink sm:text-5xl">
           {title}
         </h1>
