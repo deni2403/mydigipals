@@ -17,6 +17,13 @@
   --color-muted: #5b5a78;
   --color-line: #e6e4f5;
   --color-surface: #faf9ff;
+
+  /* Warna logo — dipakai di header & footer.
+     navy  : background gelap
+     sun   : penanda aktif / tombol utama (teks di atasnya pakai navy)
+     ivory : teks di atas navy (jangan dipakai sebagai teks di atas sun) */
+  --color-navy: #242438;  --color-sun: #ffd166;
+  --color-ivory: #fafaf7;
 }
 
 @theme inline {

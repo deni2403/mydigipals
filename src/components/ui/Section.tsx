@@ -9,6 +9,8 @@ interface SectionProps {
   /** Beri latar abu-ungu lembut untuk memisahkan section. */
   tinted?: boolean;
   className?: string;
+  /** Override warna/gaya eyebrow. Default: ungu brand. */
+  eyebrowClassName?: string;
 }
 
 /** Section halaman dengan header opsional (eyebrow, judul, deskripsi). */
@@ -19,6 +21,7 @@ export function Section({
   description,
   tinted = false,
   className = "",
+  eyebrowClassName = "text-brand-600",
 }: SectionProps) {
   return (
     <section className={`py-16 sm:py-20 ${tinted ? "bg-surface" : ""} ${className}`}>
@@ -26,7 +29,9 @@ export function Section({
         {(eyebrow || title || description) && (
           <div className="mb-10 max-w-2xl">
             {eyebrow && (
-              <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-brand-600">
+              <p
+                className={`mb-2 text-sm font-semibold uppercase tracking-wider ${eyebrowClassName}`}
+              >
                 {eyebrow}
               </p>
             )}
