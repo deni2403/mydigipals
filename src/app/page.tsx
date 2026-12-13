@@ -17,15 +17,12 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      {/* Krem kekuningan ke putih, kontras dengan header navy; cahaya kuning di pojok kanan atas. */}
-      <section className="relative overflow-hidden bg-linear-to-b from-sun/15 to-white">
+      {/* Ivory dengan cahaya kuning diagonal + grid titik tipis (lihat bg-hero-glow & bg-dot-grid di globals.css).
+          Background homepage: ivory dan krem bergantian, tanpa putih murni supaya tetap hangat. */}
+      <section className="relative overflow-hidden bg-hero-glow">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sun/40 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-40 h-80 w-80 rounded-full bg-navy/5 blur-3xl"
+          className="pointer-events-none absolute inset-0 bg-dot-grid"
         />
         <Container className="relative py-20 sm:py-28">
           <p
@@ -58,6 +55,7 @@ export default async function HomePage() {
 
       {/* Ringkasan layanan */}
       <Section
+        className="bg-ivory"
         eyebrowClassName={eyebrowNavy}
         eyebrow="What we do"
         title="Everything you need to go digital"
@@ -65,14 +63,14 @@ export default async function HomePage() {
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, index) => (
-            <Card key={service.slug}>
+            <Card key={service.slug} className="border-navy/10">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sun text-sm font-bold text-navy">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 text-lg font-semibold text-ink">
+              <h3 className="mt-4 text-lg font-semibold text-navy">
                 {service.title}
               </h3>
-              <p className="mt-2 text-sm text-muted">{service.summary}</p>
+              <p className="mt-2 text-sm text-navy/70">{service.summary}</p>
             </Card>
           ))}
         </div>
@@ -85,7 +83,7 @@ export default async function HomePage() {
 
       {/* Highlight portfolio */}
       <Section
-        className="bg-ivory"
+        className="bg-sun/10"
         eyebrowClassName={eyebrowNavy}
         eyebrow="Selected work"
         title="Projects we're proud of"
@@ -104,7 +102,7 @@ export default async function HomePage() {
       </Section>
 
       {/* CTA kontak */}
-      <section className="py-16 sm:py-20">
+      <section className="bg-ivory py-16 sm:py-20">
         <Container>
           <div className="relative overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12">
             <div

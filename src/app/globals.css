@@ -31,6 +31,32 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* Hero homepage: dua cahaya kuning diagonal (kanan atas kuat, kiri tengah lembut) di atas ivory. */
+@utility bg-hero-glow {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(
+      ellipse 60% 90% at 100% 0%,
+      color-mix(in oklab, var(--color-sun) 50%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 35% 45% at 0% 55%,
+      color-mix(in oklab, var(--color-sun) 22%, transparent),
+      transparent 70%
+    );
+}
+
+/* Grid titik navy tipis yang memudar ke pinggir: nuansa "digital" di belakang teks hero. */
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-navy) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 65% 70% at 60% 35%, black, transparent);
+}
+
 html {
   scroll-behavior: smooth;
 }

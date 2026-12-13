@@ -4,11 +4,13 @@ import type { ContentEntry } from "@/lib/content";
 
 const tones = {
   brand: {
+    border: "border-line",
     cover: "bg-brand-50",
     category: "text-brand-600",
     titleHover: "group-hover:text-brand-700",
   },
   navy: {
+    border: "border-navy/10",
     cover: "bg-navy/5",
     category: "text-navy/70",
     titleHover: "group-hover:underline group-hover:decoration-sun group-hover:decoration-2 group-hover:underline-offset-4",
@@ -29,7 +31,7 @@ export function PortfolioCard({
   return (
     <Link
       href={`/portfolio/${slug}`}
-      className="group block overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-shadow hover:shadow-lg"
+      className={`group block overflow-hidden rounded-2xl border ${t.border} bg-white shadow-sm transition-shadow hover:shadow-lg`}
     >
       <div className={`relative aspect-[1200/630] ${t.cover}`}>
         <Image
