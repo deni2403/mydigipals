@@ -15,11 +15,11 @@ export function PageHeader({ title, description }: PageHeaderProps) {
       />
       <div aria-hidden="true" className="neon-divider absolute inset-x-0 top-0" />
       <Container className="relative">
-        <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+        <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-ink sm:text-5xl">
           {title}
         </h1>
         {description && (
-          <p className="mt-4 max-w-2xl text-lg text-muted">{description}</p>
+          <p className="mt-3 max-w-2xl text-base text-muted sm:mt-4 sm:text-lg">{description}</p>
         )}
       </Container>
     </div>

@@ -58,8 +58,10 @@ const CONTENT_ROOT = path.join(process.cwd(), "src", "content");
 
 /** Semua slug (nama file tanpa .mdx) untuk satu jenis konten. */
 export function getContentSlugs(kind: ContentKind): string[] {
+  const dir = path.join(CONTENT_ROOT, kind);
+  if (!fs.existsSync(dir)) return [];
   return fs
-    .readdirSync(path.join(CONTENT_ROOT, kind))
+    .readdirSync(dir)
     .filter((file) => file.endsWith(".mdx"))
     .map((file) => file.replace(/\.mdx$/, ""))
     .sort();

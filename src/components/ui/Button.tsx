@@ -37,8 +37,14 @@ export function Button({
       </Link>
     );
   }
+  // Link eksternal (http...) dibuka di tab baru. "#anchor" dan "mailto:" tidak.
+  const external = href.startsWith("http");
   return (
-    <a href={href} className={classes}>
+    <a
+      href={href}
+      className={classes}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {children}
     </a>
   );

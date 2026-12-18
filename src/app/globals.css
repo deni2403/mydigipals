@@ -4,7 +4,7 @@
 /*
  * Token warna mydigipals (tema neon) — ubah di sini untuk mengganti warna di seluruh situs.
  *
- * Aturan pakai:
+ * Aturan pakai token:
  * - Teks di atas neon / neon-cyan selalu pakai `void` (bukan putih).
  * - Neon = aksen utama (tombol utama, penanda aktif, kata yang disorot).
  *   Neon-cyan = aksen kedua, dipakai tipis-tipis (eyebrow, tombol outline, grid).
@@ -81,7 +81,7 @@
   box-shadow: 0 0 28px -6px color-mix(in oklab, var(--color-neon-cyan) 38%, transparent);
 }
 
-/* Teks kecil di atas judul: huruf kapital cyan dengan garis neon pendek di depannya. */
+/* Teks kecil di atas judul: huruf kapital cyan. */
 @utility eyebrow {
   display: flex;
   align-items: center;
@@ -92,15 +92,112 @@
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   color: var(--color-neon-cyan);
+}
 
-  &::before {
-    content: "";
-    flex: none;
-    height: 2px;
-    width: 1.5rem;
-    border-radius: 9999px;
-    background: var(--color-neon);
-    box-shadow: 0 0 20px -6px color-mix(in oklab, var(--color-neon) 45%, transparent);
+/* --- Gerak: carousel otomasi di hero --- */
+
+/* Tiap langkah mulai redup lalu menyala kuning bergantian: langkah 1, garis, langkah 2, dst.
+   Gaya dasarnya sudah menyala; keyframe hanya menentukan keadaan redup di awal, jadi
+   tanpa animasi (prefers-reduced-motion) semua langkah langsung tampil menyala.
+   Langkah terakhir menyala penuh di detik ke-2, sebelum contoh berganti di detik ke-3. */
+@keyframes flow-card {
+  from {
+    border-color: var(--color-line);
+    box-shadow: 0 0 20px -6px transparent;
+  }
+}
+
+@keyframes flow-icon {
+  from {
+    background-color: var(--color-line);
+    color: var(--color-muted);
+  }
+}
+
+@keyframes flow-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes flow-check {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --i = nomor urut langkah, diisi di tiap <li>. */
+  .flow-active > li {
+    --flow-delay: calc(0.35s + var(--i) * 0.65s);
+
+    .flow-card {
+      animation: flow-card 0.35s ease-out var(--flow-delay) backwards;
+    }
+
+    .flow-icon {
+      animation: flow-icon 0.35s ease-out var(--flow-delay) backwards;
+    }
+
+    .flow-check {
+      animation: flow-check 0.35s ease-out calc(var(--flow-delay) + 0.15s) backwards;
+    }
+
+    .flow-line {
+      transform-origin: top;
+      animation: flow-line 0.35s linear calc(var(--flow-delay) - 0.35s) backwards;
+    }
+  }
+}
+
+/* --- Gerak: timeline "Cara Kami Bekerja" --- */
+
+/* Titik menyala, garis mengalir ke titik berikutnya, dan seterusnya.
+   "waiting" = animasi ditahan di keadaan redup sampai timeline masuk layar.
+   Ubah --timeline-step untuk mempercepat atau memperlambat. */
+@keyframes timeline-dot {
+  from {
+    border-color: var(--color-line);
+    background-color: var(--color-surface);
+    box-shadow: 0 0 20px -6px transparent;
+  }
+}
+
+@keyframes timeline-fill-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes timeline-fill-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-timeline] {
+    --timeline-step: 1.4s;
+
+    .timeline-dot {
+      animation: timeline-dot 0.4s ease-out calc(var(--i) * var(--timeline-step)) backwards;
+    }
+
+    .timeline-fill {
+      transform-origin: top left;
+      animation: timeline-fill-y calc(var(--timeline-step) - 0.2s) linear
+        calc(var(--i) * var(--timeline-step) + 0.2s) backwards;
+
+      /* 64rem = breakpoint lg, saat timeline menjadi mendatar. */
+      @media (min-width: 64rem) {
+        animation-name: timeline-fill-x;
+      }
+    }
+  }
+
+  [data-timeline="waiting"] :is(.timeline-dot, .timeline-fill) {
+    animation-play-state: paused;
   }
 }
 
