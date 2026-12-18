@@ -38,7 +38,7 @@ export function Header() {
       <Container className="flex h-16 items-center justify-between">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Menu utama" className="hidden items-center gap-1 md:flex">
           {site.nav.map((item) => (
             <Link
               key={item.href}
@@ -56,7 +56,7 @@ export function Header() {
           className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/10 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? "Tutup menu" : "Buka menu"}
           onClick={() => setOpenFor(open ? null : pathname)}
         >
           <svg
@@ -81,7 +81,7 @@ export function Header() {
       {open && (
         <nav
           id="mobile-menu"
-          aria-label="Mobile"
+          aria-label="Menu mobile"
           className="border-t border-line bg-void md:hidden"
         >
           <Container className="flex flex-col gap-1 py-3">

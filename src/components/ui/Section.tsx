@@ -9,6 +9,8 @@ interface SectionProps {
   /** Latar surface (sedikit lebih terang dari void) untuk memisahkan section. */
   tinted?: boolean;
   className?: string;
+  /** Id untuk anchor link (mis. "#layanan"). */
+  id?: string;
 }
 
 /** Section halaman dengan header opsional (eyebrow, judul, deskripsi). */
@@ -19,22 +21,24 @@ export function Section({
   description,
   tinted = false,
   className = "",
+  id,
 }: SectionProps) {
   return (
     <section
-      className={`py-16 sm:py-20 ${tinted ? "border-y border-line bg-surface" : ""} ${className}`}
+      id={id}
+      className={`scroll-mt-16 py-20 sm:scroll-mt-0 sm:py-28 ${tinted ? "border-y border-line bg-surface" : ""} ${className}`}
     >
       <Container>
         {(eyebrow || title || description) && (
-          <div className="mb-10 max-w-2xl">
-            {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+          <div className="mb-12 max-w-4xl sm:mb-14">
+            {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
             {title && (
-              <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              <h2 className="text-2xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="mt-3 text-lg text-muted">{description}</p>
+              <p className="mt-3 text-base text-muted sm:mt-4 sm:text-lg">{description}</p>
             )}
           </div>
         )}

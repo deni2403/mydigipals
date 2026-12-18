@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/content/ArticleLayout";
 import { formatDate, getContent, getContentSlugs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 // Semua slug di-generate saat build; slug lain langsung 404 (tanpa render saat runtime).
 export const dynamicParams = false;
@@ -30,6 +31,7 @@ export async function generateMetadata({
 export default async function PortfolioDetailPage({
   params,
 }: PageProps<"/portfolio/[slug]">) {
+  if (!site.features.portfolio) notFound();
   const { slug } = await params;
   const project = await getContent("portfolio", slug);
   if (!project) notFound();

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/Logo";
 import { Container } from "@/components/ui/Container";
-import { site } from "@/lib/site";
+import { site, whatsappUrl } from "@/lib/site";
 
 const linkClass = "text-muted transition-colors hover:text-ink";
 
@@ -19,7 +19,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-semibold text-ink">Explore</h2>
+          <h2 className="text-sm font-semibold text-ink">Jelajahi</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {site.nav.map((item) => (
               <li key={item.href}>
@@ -32,8 +32,18 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold text-ink">Get in touch</h2>
+          <h2 className="text-sm font-semibold text-ink">Hubungi Kami</h2>
           <ul className="mt-3 space-y-2 text-sm">
+            <li>
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                WhatsApp
+              </a>
+            </li>
             <li>
               <a href={`mailto:${site.contact.email}`} className={linkClass}>
                 {site.contact.email}
@@ -56,7 +66,7 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-line py-5 text-center text-xs text-muted">
-        &copy; {site.since} {site.name}. All rights reserved.
+        &copy; {site.since} {site.name}. Hak cipta dilindungi.
       </div>
     </footer>
   );

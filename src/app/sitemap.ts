@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, posts] = await Promise.all([
-    getAllContent("portfolio"),
+    site.features.portfolio ? getAllContent("portfolio") : [],
     getAllContent("blog"),
   ]);
 

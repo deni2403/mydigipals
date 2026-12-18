@@ -28,16 +28,18 @@ export default function ServicesPage() {
                 {service.title}
               </h2>
               <p className="mt-3 text-muted">{service.summary}</p>
-              <ul className="mt-5 space-y-2 text-sm text-ink">
-                {service.points.map((point) => (
-                  <li key={point} className="flex gap-2">
-                    <span aria-hidden="true" className="text-neon-cyan">
-                      &#10003;
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              {service.points?.length ? (
+                <ul className="mt-5 space-y-2 text-sm text-ink">
+                  {service.points.map((point) => (
+                    <li key={point} className="flex gap-2">
+                      <span aria-hidden="true" className="text-neon-cyan">
+                        &#10003;
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </Card>
           ))}
         </div>

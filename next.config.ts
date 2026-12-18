@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // (generateStaticParams + dynamicParams = false), jadi tidak membutuhkannya.
   // Gambar disajikan apa adanya dari /public (tanpa image optimizer),
   // jadi tidak butuh binding Cloudflare Images / storage eksternal.
+  allowedDevOrigins: process.env.ALLOWED_DEV_ORIGINS
+    ? process.env.ALLOWED_DEV_ORIGINS.split(",").map((s) => s.trim())
+    : [],
   images: { unoptimized: true },
   turbopack: {
     rules: {
