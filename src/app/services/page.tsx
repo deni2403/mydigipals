@@ -51,10 +51,10 @@ export default function ServicesPage() {
       ))}
 
       <Section tinted title="Berlaku untuk semua layanan">
-        <dl className="grid gap-8 sm:grid-cols-3">
+        <dl className="grid gap-6 sm:grid-cols-3 lg:gap-8">
           {terms.map((term) => (
             <div key={term.title}>
-              <dt className="text-base font-semibold text-ink sm:text-lg">{term.title}</dt>
+              <dt className="text-md lg:text-base font-semibold text-ink">{term.title}</dt>
               <dd className="mt-2 text-sm text-pretty text-muted">{term.text}</dd>
             </div>
           ))}

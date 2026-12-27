@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="relative mt-auto bg-void">
       {/* Garis neon di atas footer, sepadan dengan garis di bawah header. */}
       <div aria-hidden="true" className="neon-divider absolute inset-x-0 top-0" />
-      <Container className="grid gap-10 py-12 sm:grid-cols-3">
+      <Container className="grid gap-7 py-8 lg:py-10 sm:grid-cols-3">
         <div>
           <Logo />
           <p className="mt-3 max-w-xs text-sm text-muted">

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Pesan masuk, tabel, dan tanda centang yang tersambung berurutan">
+  <defs>
+    <radialGradient id="warm" cx="1" cy="0" r=".75"><stop offset="0" stop-color="#ffd045" stop-opacity=".16"/><stop offset="1" stop-color="#ffd045" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cool" cx="0" cy=".6" r=".5"><stop offset="0" stop-color="#3df2ff" stop-opacity=".12"/><stop offset="1" stop-color="#3df2ff" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#3df2ff" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0e0e1a"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#warm)"/>
+  <rect width="1200" height="630" fill="url(#cool)"/>
+  <path d="M410 315h80" stroke="#2a2a3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M710 315h80" stroke="#2a2a3a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="200" y="215" width="200" height="200" rx="44" fill="#161624" stroke="#2a2a3a" stroke-width="3"/>
+  <g transform="translate(252 267) scale(4)" fill="none" stroke="#fafaf7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></g>
+  <rect x="500" y="215" width="200" height="200" rx="44" fill="#161624" stroke="#2a2a3a" stroke-width="3"/>
+  <g transform="translate(552 267) scale(4)" fill="none" stroke="#fafaf7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></g>
+  <rect x="800" y="215" width="200" height="200" rx="44" fill="#ffd045" stroke="#ffd045" stroke-width="3"/>
+  <g transform="translate(852 267) scale(4)" fill="none" stroke="#0e0e1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+</svg>

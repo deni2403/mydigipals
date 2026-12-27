@@ -1,7 +1,5 @@
 export interface ServicePlan {
   name: string;
-  /** Penjelas nama paket, satu baris pendek dengan istilah yang dikenal calon klien. */
-  tagline: string;
   /** Harga final dalam rupiah. */
   price: number;
   /** Tampilkan "Mulai" di depan harga. */
@@ -46,11 +44,10 @@ export const services: Service[] = [
     separateCosts: "server otomasi, WhatsApp API, dan API AI",
     plans: [
       {
-        name: "Pals Start",
-        tagline: "Satu alur otomatis",
+        name: "Satu Alur",
         price: 3_000_000,
         features: [
-          "1 alur",
+          "1 alur otomatis",
           "Maks. 3 aplikasi tersambung",
           "Notifikasi dan rekap di Google Sheets",
         ],
@@ -59,8 +56,7 @@ export const services: Service[] = [
         warranty: "garansi bug 14 hari",
       },
       {
-        name: "Pals Flow",
-        tagline: "Beberapa alur yang saling terhubung",
+        name: "Multi Alur",
         price: 7_000_000,
         recommended: true,
         features: [
@@ -73,8 +69,7 @@ export const services: Service[] = [
         warranty: "garansi bug 30 hari",
       },
       {
-        name: "Pals System",
-        tagline: "Otomasi lengkap dengan dashboard",
+        name: "Alur Lengkap",
         price: 14_000_000,
         startingFrom: true,
         features: [
@@ -96,8 +91,7 @@ export const services: Service[] = [
     separateCosts: "domain dan hosting",
     plans: [
       {
-        name: "Web Start",
-        tagline: "Landing page",
+        name: "Landing Page",
         price: 3_000_000,
         features: [
           "1 halaman, maks. 6 section",
@@ -109,8 +103,7 @@ export const services: Service[] = [
         warranty: "garansi bug 14 hari",
       },
       {
-        name: "Web Plus",
-        tagline: "Company profile",
+        name: "Company Profile",
         price: 7_000_000,
         recommended: true,
         features: [
@@ -123,8 +116,7 @@ export const services: Service[] = [
         warranty: "garansi bug 30 hari",
       },
       {
-        name: "Web Pro",
-        tagline: "Website lengkap dengan katalog atau blog",
+        name: "Website Lengkap",
         price: 12_000_000,
         startingFrom: true,
         features: [

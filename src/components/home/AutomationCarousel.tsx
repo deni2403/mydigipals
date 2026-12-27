@@ -109,7 +109,7 @@ export function AutomationCarousel() {
   return (
     <section
       aria-label="Contoh alur otomasi"
-      className="relative mx-auto w-full max-w-md touch-pan-y rounded-3xl border border-line bg-surface/80 p-6 shadow-glow-cyan"
+      className="relative mx-auto w-full max-w-sm touch-pan-y rounded-3xl border border-line bg-surface/80 p-4 lg:p-5 shadow-glow-cyan"
       onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
       onPointerLeave={() => setHovered(false)}
       onTouchStart={(event) => {
@@ -122,7 +122,7 @@ export function AutomationCarousel() {
         {automationCases.map((item, index) => (
           <p
             key={item.id}
-            className={`text-lg font-bold tracking-tight text-ink sm:text-xl ${slideClass(index, active)}`}
+            className={`text-md font-bold tracking-tight text-ink lg:text-lg ${slideClass(index, active)}`}
           >
             {item.title}
           </p>
@@ -137,7 +137,7 @@ export function AutomationCarousel() {
       </p>
 
       {/* Garis penghubung memanjang jika teks sebuah contoh lebih pendek. */}
-      <div className="mt-5 grid">
+      <div className="mt-4 grid">
         {automationCases.map((item, index) => (
           <ol
             key={item.id}
@@ -155,19 +155,19 @@ export function AutomationCarousel() {
                 {stepIndex > 0 && (
                   <div
                     aria-hidden="true"
-                    className="ml-9 flex min-h-6 w-px grow bg-line"
+                    className="ml-7.5 flex min-h-5 w-px grow bg-line"
                   >
                     <span className="flow-line w-full bg-neon" />
                   </div>
                 )}
-                <div className="flow-card flex items-center gap-4 rounded-2xl border border-neon/50 bg-void p-4 shadow-glow-neon">
+                <div className="flow-card flex items-center gap-3 rounded-2xl border border-neon/50 bg-void p-3 shadow-glow-neon">
                   <span
                     aria-hidden="true"
-                    className="flow-icon flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-neon text-void"
+                    className="flow-icon flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-neon text-void"
                   >
                     <svg
-                      width="20"
-                      height="20"
+                      width="18"
+                      height="18"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"

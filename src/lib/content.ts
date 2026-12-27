@@ -131,9 +131,9 @@ export async function getAllContent<K extends ContentKind>(
   );
 }
 
-/** "2026-11-02" -> "November 2, 2026" (UTC agar hasil sama di server mana pun). */
+/** "2026-11-02" -> "2 November 2026" (UTC agar hasil sama di server mana pun). */
 export function formatDate(isoDate: string): string {
-  return new Date(isoDate).toLocaleDateString("en-US", {
+  return new Date(isoDate).toLocaleDateString("id-ID", {
     year: "numeric",
     month: "long",
     day: "numeric",

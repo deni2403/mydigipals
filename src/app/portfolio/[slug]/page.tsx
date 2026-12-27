@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/content/ArticleLayout";
+import { ClosingCta } from "@/components/home/ClosingCta";
+import { Container } from "@/components/ui/Container";
 import { formatDate, getContent, getContentSlugs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -38,23 +40,28 @@ export default async function PortfolioDetailPage({
 
   const { frontmatter, Content } = project;
   return (
-    <ArticleLayout
-      eyebrow={
-        <>
-          {frontmatter.category}
-          {frontmatter.client ? ` · ${frontmatter.client}` : ""}
-          {" · "}
-          <time dateTime={frontmatter.date}>{formatDate(frontmatter.date)}</time>
-        </>
-      }
-      title={frontmatter.title}
-      summary={frontmatter.summary}
-      cover={frontmatter.cover}
-      coverAlt={frontmatter.coverAlt}
-      backHref="/portfolio"
-      backLabel="All projects"
-    >
-      <Content />
-    </ArticleLayout>
+    <>
+      <ArticleLayout
+        eyebrow={
+          <>
+            {frontmatter.category}
+            {frontmatter.client ? ` · ${frontmatter.client}` : ""}
+            {" · "}
+            <time dateTime={frontmatter.date}>{formatDate(frontmatter.date)}</time>
+          </>
+        }
+        title={frontmatter.title}
+        summary={frontmatter.summary}
+        cover={frontmatter.cover}
+        coverAlt={frontmatter.coverAlt}
+        backHref="/portfolio"
+        backLabel="Semua proyek"
+      >
+        <Content />
+      </ArticleLayout>
+      <Container className="pb-12 sm:pb-14 lg:pb-20">
+        <ClosingCta />
+      </Container>
+    </>
   );
 }

@@ -24,6 +24,10 @@
   --color-muted: #b0b0bc; /* teks sekunder (≈ ivory 70%) */
   --color-line: #2a2a3a; /* garis & border kartu (≈ ivory 12%) */
   --color-surface: #161624; /* latar terangkat: kartu & section selang-seling */
+
+  /* Teks isi di HP dan tablet (15px), di antara text-sm dan text-base. Laptop pakai text-base. */
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.6;
 }
 
 @theme inline {
@@ -81,13 +85,13 @@
   box-shadow: 0 0 28px -6px color-mix(in oklab, var(--color-neon-cyan) 38%, transparent);
 }
 
-/* Teks kecil di atas judul: huruf kapital cyan. */
+/* Teks kecil di atas judul: huruf kapital cyan, 12px. */
 @utility eyebrow {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
   font-weight: 600;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;

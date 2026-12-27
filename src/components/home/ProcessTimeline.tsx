@@ -39,7 +39,7 @@ export function ProcessTimeline() {
         <li
           key={step.label}
           style={{ "--i": index } as CSSProperties}
-          className="relative pb-12 pl-10 last:pb-0 lg:pb-0 lg:pl-0 lg:pt-12"
+          className="relative pb-7 pl-8 last:pb-0 lg:pb-0 lg:pl-0 lg:pt-9"
         >
           {/* Ruas garis ke langkah berikutnya. Di desktop melewati gap-8 antar kolom. */}
           {index < last && (
@@ -56,10 +56,10 @@ export function ProcessTimeline() {
               index === last ? "bg-neon" : "bg-surface"
             }`}
           />
-          <p className="text-sm font-semibold tracking-wider text-neon-cyan">
+          <p className="text-xs font-semibold tracking-wider text-neon-cyan">
             {step.label}
           </p>
-          <h3 className="mt-2 text-base font-semibold text-balance text-ink sm:mt-3 sm:text-lg">
+          <h3 className="mt-2 text-md lg:text-base font-semibold text-balance text-ink">
             {step.title}
           </h3>
           <p className="mt-2 max-w-md text-sm text-pretty text-muted">
