@@ -16,7 +16,7 @@ export function ClosingCta() {
             <span className="text-neon text-glow-neon">go digital?</span>
           </h3>
           <p className="mt-3 text-base text-pretty text-muted sm:mt-4 sm:text-lg">
-            Ceritakan satu hal yang paling bikin repot di bisnis Kamu dan kita cari
+            Ceritakan satu hal yang paling bikin repot di bisnis kamu dan kita cari
             jalan keluarnya bareng.
           </p>
         </div>

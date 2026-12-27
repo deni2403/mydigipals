@@ -126,7 +126,7 @@ export const automationCases: AutomationCase[] = [
       },
       {
         icon: "chat",
-        title: "Laporan terkirim ke Anda",
+        title: "Laporan terkirim ke kamu",
         detail: "Tinggal dibaca di WhatsApp",
       },
     ],

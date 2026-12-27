@@ -32,7 +32,7 @@ export default async function HomePage() {
         <div aria-hidden="true" className="neon-divider absolute inset-x-0 top-0" />
         <Container className="relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:py-32">
           <div>
-            <p className="eyebrow">Partner digital untuk bisnis Anda</p>
+            <p className="eyebrow">Partner digital untuk bisnis kamu</p>
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:mt-5 sm:text-5xl lg:text-6xl">
               Go digital{" "}
               <span className="block text-neon text-glow-neon">with your pals.</span>
@@ -57,7 +57,7 @@ export default async function HomePage() {
       <Section
         id="layanan"
         eyebrow="Layanan Kami"
-        title="Otomasi, website, dan aplikasi yang membantu bisnis Kamu bertumbuh lebih cepat."
+        title="Otomasi, website, dan aplikasi yang membantu bisnis kamu bertumbuh lebih cepat."
       >
         {/* Tiga kartu berukuran sama, cukup pendek supaya utuh di layar laptop.
             Di tablet kartu melebar: ilustrasi kiri, teks kanan. */}

@@ -1,61 +1,66 @@
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
+import { ClosingCta } from "@/components/home/ClosingCta";
+import { ConnectedApps } from "@/components/services/ConnectedApps";
+import { ServicePricing } from "@/components/services/ServicePricing";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Section } from "@/components/ui/Section";
 import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Services",
+  title: "Layanan",
   description:
-    "Website development, brand and UI/UX design, digital marketing, and social media content for growing businesses.",
+    "Paket dan harga otomasi kerja harian, website, dan aplikasi custom untuk bisnis kamu. Mulai dari konsultasi gratis.",
   path: "/services",
 });
+
+/** Ketentuan yang berlaku untuk semua layanan. Jaga supaya sejalan dengan content/process.ts. */
+const terms = [
+  {
+    title: "Biaya pihak ketiga",
+    text: "Domain, hosting, dan sejenisnya kamu bayar langsung ke penyedianya, dengan akun atas nama kamu.",
+  },
+  {
+    title: "Waktu pengerjaan",
+    text: "Dihitung sejak DP dan materi lengkap kami terima.",
+  },
+  {
+    title: "Setelah selesai",
+    text: "Kami ajari cara pakainya. Maintenance bulanan tersedia kalau kamu butuh.",
+  },
+];
 
 export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        title="Services"
-        description="Practical digital services for businesses that want to grow online, without the jargon."
+        title="Pilih layanan yang paling dibutuhkan bisnis kamu."
+        description="Otomasi untuk kerja harian, website untuk menjangkau pelanggan, atau aplikasi yang dibuat khusus untuk tim kamu."
       />
-      <Container className="py-16">
-        <div className="grid gap-6 md:grid-cols-2">
-          {services.map((service) => (
-            <Card key={service.slug} className="p-8">
-              <h2 className="text-2xl font-semibold text-ink">
-                {service.title}
-              </h2>
-              <p className="mt-3 text-muted">{service.summary}</p>
-              {service.points?.length ? (
-                <ul className="mt-5 space-y-2 text-sm text-ink">
-                  {service.points.map((point) => (
-                    <li key={point} className="flex gap-2">
-                      <span aria-hidden="true" className="text-neon-cyan">
-                        &#10003;
-                      </span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </Card>
-          ))}
-        </div>
 
-        <div className="mt-14 rounded-3xl border border-line bg-surface px-6 py-10 text-center">
-          <h2 className="text-2xl font-bold text-ink">
-            Not sure what you need?
-          </h2>
-          <p className="mt-2 text-muted">
-            Tell us about your goals and we&apos;ll suggest where to start.
-          </p>
-          <div className="mt-6">
-            <Button href={`mailto:${site.contact.email}`}>Talk to us</Button>
-          </div>
-        </div>
-      </Container>
+      {services.map((service, index) => (
+        <Section
+          key={service.slug}
+          id={service.slug}
+          tinted={index % 2 === 1}
+          title={service.title}
+          description={service.summary}
+        >
+          {service.slug === "otomasi-bisnis" && <ConnectedApps />}
+          <ServicePricing service={service} />
+        </Section>
+      ))}
+
+      <Section tinted title="Berlaku untuk semua layanan">
+        <dl className="grid gap-8 sm:grid-cols-3">
+          {terms.map((term) => (
+            <div key={term.title}>
+              <dt className="text-base font-semibold text-ink sm:text-lg">{term.title}</dt>
+              <dd className="mt-2 text-sm text-pretty text-muted">{term.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <ClosingCta />
+      </Section>
     </>
   );
 }

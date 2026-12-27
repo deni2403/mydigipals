@@ -60,7 +60,7 @@ function Website() {
           <span className="h-1.5 w-1.5 rounded-full bg-line" />
           <span className="h-1.5 w-1.5 rounded-full bg-line" />
           <span className="h-1.5 w-1.5 rounded-full bg-line" />
-          <span className="ml-2 text-xs text-muted">bisnisanda.com</span>
+          <span className="ml-2 text-xs text-muted">bisniskamu.com</span>
         </div>
         <div className="p-4">
           <div className="h-2.5 w-3/5 rounded-full bg-ink" />
