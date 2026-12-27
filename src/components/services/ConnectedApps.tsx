@@ -29,14 +29,14 @@ const apps = [
 /** Contoh aplikasi yang bisa disambungkan lewat layanan otomasi. */
 export function ConnectedApps() {
   return (
-    <div className="mb-10">
+    <div className="mb-6 lg:mb-8">
       <p className="text-sm text-muted">Bisa tersambung dengan aplikasi seperti:</p>
-      <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-8">
+      <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-4 lg:gap-x-8">
         {apps.map((app) => (
           <li key={app.name} className="flex items-center gap-2.5 text-sm text-ink">
             <svg
-              width="20"
-              height="20"
+              width="18"
+              height="18"
               viewBox="0 0 24 24"
               fill="currentColor"
               aria-hidden="true"

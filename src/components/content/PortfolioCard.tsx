@@ -2,29 +2,37 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ContentEntry } from "@/lib/content";
 
-export function PortfolioCard({ slug, frontmatter }: ContentEntry<"portfolio">) {
+interface PortfolioCardProps extends ContentEntry<"portfolio"> {
+  /** Level judul kartu: "h3" di dalam section berjudul, "h2" langsung di bawah h1. */
+  heading?: "h2" | "h3";
+}
+
+export function PortfolioCard({
+  slug,
+  frontmatter,
+  heading: Heading = "h3",
+}: PortfolioCardProps) {
   return (
     <Link
       href={`/portfolio/${slug}`}
-      className="group block overflow-hidden rounded-2xl border border-line bg-surface transition hover:border-neon/60 hover:shadow-glow-neon"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition hover:border-neon/60 hover:shadow-glow-neon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
     >
-      <div className="relative aspect-1200/630 bg-void">
+      {/* Di HP gambar dibuat lebih pendek supaya kartu tidak terlalu tinggi. */}
+      <div className="relative aspect-5/2 bg-void sm:aspect-1200/630">
         <Image
           src={frontmatter.cover}
           alt={frontmatter.coverAlt}
           fill
-          sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
         />
       </div>
-      <div className="p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-neon-cyan">
-          {frontmatter.category}
-        </p>
-        <h3 className="mt-1 text-lg font-semibold text-ink group-hover:text-neon">
+      <div className="p-4">
+        <p className="text-xs font-medium text-neon-cyan">{frontmatter.category}</p>
+        <Heading className="mt-1 text-md lg:text-base font-semibold text-balance text-ink transition-colors group-hover:text-neon">
           {frontmatter.title}
-        </h3>
-        <p className="mt-2 text-sm text-muted">{frontmatter.summary}</p>
+        </Heading>
+        <p className="mt-1.5 text-sm text-pretty text-muted">{frontmatter.summary}</p>
       </div>
     </Link>
   );

@@ -2,9 +2,9 @@
  * Konfigurasi global situs. Ubah informasi bisnis di satu tempat ini.
  */
 
-/** Saklar fitur. Ubah ke true untuk menampilkan kembali Portfolio. */
+/** Saklar fitur. Ubah ke false untuk menyembunyikan Portfolio. */
 const features = {
-  portfolio: false,
+  portfolio: true,
 };
 
 export const site = {
@@ -24,9 +24,9 @@ export const site = {
   ],
   contact: {
     // TODO: ganti dengan email domain sendiri (bukan Gmail).
-    email: "halo@domain-mydigipals.com",
+    email: "mydigipals@gmail.com",
     // TODO: format internasional tanpa "+", spasi, atau tanda "-". Contoh: 6281234567890
-    whatsapp: "62XXXXXXXXXX",
+    whatsapp: "6282190280243",
     whatsappMessage:
       "Halo mydigipals, saya ingin konsultasi gratis tentang kebutuhan digital bisnis saya.",
     // Pesan tombol "Ceritakan Kendala": pengunjung tinggal melanjutkan kalimatnya.

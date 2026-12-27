@@ -26,19 +26,19 @@ export function Section({
   return (
     <section
       id={id}
-      className={`scroll-mt-16 py-20 sm:scroll-mt-0 sm:py-28 ${tinted ? "border-y border-line bg-surface" : ""} ${className}`}
+      className={`scroll-mt-16 py-12 sm:py-14 lg:scroll-mt-0 lg:py-20 ${tinted ? "border-y border-line bg-surface" : ""} ${className}`}
     >
       <Container>
         {(eyebrow || title || description) && (
-          <div className="mb-12 max-w-4xl sm:mb-14">
-            {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+          <div className="mb-6 max-w-3xl sm:mb-8 lg:mb-10">
+            {eyebrow && <p className="eyebrow mb-2 lg:mb-3">{eyebrow}</p>}
             {title && (
-              <h2 className="text-2xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
+              <h2 className="text-xl font-bold tracking-tight text-balance text-ink sm:text-2xl lg:text-3xl">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="mt-3 text-base text-pretty text-muted sm:mt-4 sm:text-lg">{description}</p>
+              <p className="mt-2 max-w-2xl lg:mt-3 text-md lg:text-base text-pretty text-muted">{description}</p>
             )}
           </div>
         )}

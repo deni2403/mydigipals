@@ -12,7 +12,7 @@ import { getAllContent } from "@/lib/content";
 import { site, whatsappUrl } from "@/lib/site";
 
 const numberBadge =
-  "flex h-10 w-10 flex-none items-center justify-center rounded-full bg-neon text-sm font-bold text-void shadow-glow-neon";
+  "flex h-7 w-7 lg:h-8 lg:w-8 flex-none items-center justify-center rounded-full bg-neon text-xs font-bold text-void shadow-glow-neon";
 
 export default async function HomePage() {
   // Portfolio disembunyikan selama site.features.portfolio bernilai false.
@@ -30,19 +30,19 @@ export default async function HomePage() {
         />
         {/* Garis neon di bawah header, supaya hero terpisah jelas dari header. */}
         <div aria-hidden="true" className="neon-divider absolute inset-x-0 top-0" />
-        <Container className="relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:py-32">
+        <Container className="relative grid items-center gap-10 py-10 sm:py-12 md:grid-cols-2 md:gap-8 lg:gap-12 lg:py-20">
           <div>
             <p className="eyebrow">Partner digital untuk bisnis kamu</p>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:mt-5 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 text-[1.75rem] leading-tight font-bold tracking-tight text-ink sm:text-[2rem] lg:mt-4 lg:text-5xl lg:leading-none">
               Go digital{" "}
               <span className="block text-neon text-glow-neon">with your pals.</span>
             </h1>
-            <p className="mt-5 max-w-lg text-base text-pretty text-muted sm:mt-6 sm:text-lg">
+            <p className="mt-3 max-w-md text-md lg:text-base text-pretty text-muted lg:mt-5">
               mydigipals hadir membantu bisnis kamu beralih dari kerja manual ke
               sistem digital yang rapi dan efisien. Didampingi seperti
               teman, dikerjakan secara profesional.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 lg:mt-8 flex flex-wrap gap-2.5 sm:gap-3">
               <Button href={whatsappUrl()}>Konsultasi Gratis</Button>
               <Button href="#layanan" variant="secondary">
                 Lihat Layanan
@@ -61,28 +61,28 @@ export default async function HomePage() {
       >
         {/* Tiga kartu berukuran sama, cukup pendek supaya utuh di layar laptop.
             Di tablet kartu melebar: ilustrasi kiri, teks kanan. */}
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           {services.map((service, index) => (
             <Card
               key={service.slug}
               className="overflow-hidden p-0! transition hover:border-neon/60 hover:shadow-glow-neon sm:grid sm:grid-cols-2 lg:block"
             >
               <ServiceIllustration slug={service.slug} />
-              <div className="border-t border-line p-6 sm:self-center sm:border-t-0 lg:border-t">
+              <div className="border-t border-line p-4 sm:self-center sm:border-t-0 lg:border-t lg:p-5">
                 <div className="flex items-center gap-3">
                   <span className={numberBadge}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="text-base font-semibold text-ink sm:text-lg">
+                  <h3 className="text-md lg:text-base font-semibold text-ink">
                     {service.title}
                   </h3>
                 </div>
-                <p className="mt-3 text-sm text-pretty text-muted">{service.summary}</p>
+                <p className="mt-2 text-sm text-pretty lg:mt-3 text-muted">{service.summary}</p>
               </div>
             </Card>
           ))}
         </div>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 lg:mt-8 flex flex-wrap gap-2.5 sm:gap-3">
           <Button href={whatsappUrl()}>Konsultasikan Kebutuhan Bisnis Kamu</Button>
           <Button href="/services" variant="secondary">
             Lihat Detail Layanan
@@ -93,19 +93,18 @@ export default async function HomePage() {
       {/* Highlight portfolio: tersembunyi sampai site.features.portfolio aktif dan ada proyek. */}
       {site.features.portfolio && projects.length > 0 && (
         <Section
-          tinted
           eyebrow="Portfolio"
-          title="Projects Yang Pernah Kami Kerjakan"
-          description="A few recent projects from our portfolio."
+          title="Lihat hasil kerja kami"
+          description="Beberapa proyek terbaru buatan mydigipals."
         >
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:gap-6">
             {projects.map((project) => (
               <PortfolioCard key={project.slug} {...project} />
             ))}
           </div>
-          <div className="mt-8">
+          <div className="mt-6 lg:mt-8">
             <Button href="/portfolio" variant="secondary">
-              View all projects
+              Lihat Semua Proyek
             </Button>
           </div>
         </Section>

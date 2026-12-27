@@ -27,7 +27,7 @@ export function Header() {
   }, [open]);
 
   const linkClass = (href: string) =>
-    `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+    `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
       isActive(pathname, href)
         ? "bg-neon text-void"
         : "text-muted hover:bg-ink/10 hover:text-ink"
@@ -35,7 +35,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-void backdrop-blur">
-      <Container className="flex h-16 items-center justify-between">
+      <Container className="flex h-14 items-center justify-between">
         <Logo />
 
         <nav aria-label="Menu utama" className="hidden items-center gap-1 md:flex">
