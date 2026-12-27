@@ -1,61 +1,103 @@
+import { ClosingCta } from "@/components/home/ClosingCta";
+import { ServicePreview } from "@/components/services/ServicePreview";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Section } from "@/components/ui/Section";
 import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Services",
+  title: "Layanan",
   description:
-    "Website development, brand and UI/UX design, digital marketing, and social media content for growing businesses.",
+    "Otomasi kerja harian, website, dan aplikasi custom untuk bisnis Kamu. Mulai dari konsultasi gratis.",
   path: "/services",
 });
+
+/** Ringkasan dari langkah kerja di content/process.ts. Jaga supaya isinya tetap sejalan. */
+const included = [
+  {
+    title: "Konsultasi gratis",
+    text: "Kami dengarkan dulu kendalanya sebelum menawarkan solusi.",
+  },
+  {
+    title: "Kesepakatan tertulis",
+    text: "Ruang lingkup, biaya, jadwal, dan jumlah revisi jelas sejak awal.",
+  },
+  {
+    title: "Akun milik Kamu",
+    text: "Semua akun dan akses diserahkan ke Kamu setelah proyek selesai.",
+  },
+  {
+    title: "Pelatihan dan garansi",
+    text: "Kami ajari cara pakainya. Maintenance bulanan tersedia kalau perlu.",
+  },
+];
 
 export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        title="Services"
-        description="Practical digital services for businesses that want to grow online, without the jargon."
+        title="Pilih bagian bisnis yang mau Kamu bereskan dulu."
+        description="Kami membuat otomasi, website, dan aplikasi. Bisa mulai dari satu, lalu ditambah saat bisnis Kamu butuh."
       />
-      <Container className="py-16">
-        <div className="grid gap-6 md:grid-cols-2">
-          {services.map((service) => (
-            <Card key={service.slug} className="p-8">
-              <h2 className="text-2xl font-semibold text-ink">
-                {service.title}
-              </h2>
-              <p className="mt-3 text-muted">{service.summary}</p>
-              {service.points?.length ? (
-                <ul className="mt-5 space-y-2 text-sm text-ink">
+
+      {/* Satu section per layanan. Di desktop posisi panel bergantian kanan dan kiri. */}
+      {services.map((service, index) => {
+        const flipped = index % 2 === 1;
+        return (
+          <Section key={service.slug} id={service.slug} tinted={flipped}>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <div className={flipped ? "lg:order-last" : undefined}>
+                <h2 className="text-2xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
+                  {service.title}
+                </h2>
+                <p className="mt-3 text-base text-pretty text-muted sm:mt-4 sm:text-lg">
+                  {service.summary}
+                </p>
+                <ul className="mt-6 space-y-3 text-base text-ink">
                   {service.points.map((point) => (
-                    <li key={point} className="flex gap-2">
+                    <li key={point} className="flex gap-3">
                       <span aria-hidden="true" className="text-neon-cyan">
-                        &#10003;
+                        ✓
                       </span>
                       {point}
                     </li>
                   ))}
                 </ul>
-              ) : null}
-            </Card>
-          ))}
-        </div>
+                <p className="mt-6 border-t border-line pt-6 text-base text-pretty text-muted">
+                  <span className="font-semibold text-ink">Cocok kalau</span>{" "}
+                  {service.fit}
+                </p>
+                <div className="mt-8 flex flex-col sm:flex-row">
+                  <Button
+                    href={whatsappUrl(
+                      `Halo mydigipals, saya ingin konsultasi soal ${service.title}.`,
+                    )}
+                  >
+                    Konsultasi {service.title}
+                  </Button>
+                </div>
+              </div>
+              <ServicePreview slug={service.slug} />
+            </div>
+          </Section>
+        );
+      })}
 
-        <div className="mt-14 rounded-3xl border border-line bg-surface px-6 py-10 text-center">
-          <h2 className="text-2xl font-bold text-ink">
-            Not sure what you need?
-          </h2>
-          <p className="mt-2 text-muted">
-            Tell us about your goals and we&apos;ll suggest where to start.
-          </p>
-          <div className="mt-6">
-            <Button href={`mailto:${site.contact.email}`}>Talk to us</Button>
-          </div>
-        </div>
-      </Container>
+      <Section tinted title="Yang Kamu dapatkan di setiap layanan">
+        <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {included.map((item) => (
+            <div key={item.title} className="border-t border-line pt-5">
+              <dt className="text-base font-semibold text-ink sm:text-lg">
+                {item.title}
+              </dt>
+              <dd className="mt-2 text-sm text-pretty text-muted">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <ClosingCta />
+      </Section>
     </>
   );
 }
