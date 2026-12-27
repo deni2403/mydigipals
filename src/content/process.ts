@@ -9,7 +9,7 @@ export const processSteps: ProcessStep[] = [
     label: "01 · DISKUSI AWAL",
     title: "Konsultasi gratis",
     description:
-      "Ceritakan cara kerja dan kendala bisnis Kamu. Kami dengarkan dulu sebelum menawarkan solusi.",
+      "Ceritakan cara kerja dan kendala bisnis kamu. Kami dengarkan dulu sebelum menawarkan solusi.",
   },
   {
     label: "02 · RANCANG DAN BANGUN",
@@ -27,6 +27,6 @@ export const processSteps: ProcessStep[] = [
     label: "04 · SERAH TERIMA",
     title: "Tetap didampingi setelah selesai",
     description:
-      "Semua akun dan akses menjadi milik Kamu. Termasuk pelatihan cara penggunaan, masa garansi, dan opsi maintenance bulanan.",
+      "Semua akun dan akses menjadi milik kamu. Termasuk pelatihan cara penggunaan, masa garansi, dan opsi maintenance bulanan.",
   },
 ];
