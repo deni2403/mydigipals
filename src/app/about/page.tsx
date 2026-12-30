@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PalsDiagram } from "@/components/about/PalsDiagram";
+import { OrderFlowIllustration } from "@/components/about/OrderFlowIllustration";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -19,18 +19,18 @@ export const metadata = pageMetadata({
 const direction = [
   {
     title: "Visi",
-    text: "Setiap bisnis, kecil maupun besar, bisa bekerja dengan sistem digital yang rapi tanpa merasa sendirian.",
+    text: "Setiap bisnis, sekecil apa pun, bisa bekerja rapi dengan sistem digital.",
   },
   {
     title: "Misi",
-    text: "Membuat go digital terasa mudah lewat saran yang jujur, bahasa yang sederhana, dan hasil yang langsung terpakai.",
+    text: "Memberi saran yang jujur, memakai bahasa yang sederhana, dan membuat sistem yang benar-benar terpakai.",
   },
 ];
 
 /** Janji ke klien. Jaga supaya sejalan dengan content/process.ts. */
 const promises = [
   {
-    title: "Mendengar dulu",
+    title: "Kami dengar dulu",
     text: "Kami pahami cara kerja dan kendala kamu sebelum menawarkan solusi.",
   },
   {
@@ -38,12 +38,12 @@ const promises = [
     text: "Ruang lingkup, biaya, dan jadwal disepakati tertulis. Kamu dilibatkan di setiap tahap.",
   },
   {
-    title: "Milik kamu",
-    text: "Semua akun dan akses menjadi milik kamu, jadi kamu tidak bergantung pada kami.",
+    title: "Sepenuhnya milik kamu",
+    text: "Semua akun dan akses diserahkan ke kamu setelah proyek selesai dan lunas, jadi kamu tidak bergantung pada kami.",
   },
   {
     title: "Tetap ditemani",
-    text: "Ada pelatihan cara pakai, masa garansi, dan maintenance bulanan kalau kamu butuh.",
+    text: "Ada pelatihan pemakaian, masa garansi, dan maintenance bulanan kalau kamu butuh.",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         title="Teman bisnis kamu untuk go digital."
-        description="Kami membantu bisnis beralih dari kerja manual ke sistem digital yang rapi dan efisien."
+        description="Kami bantu bisnis kamu beralih dari catatan manual ke sistem digital, otomasi, website dan aplikasi yang mudah dipakai."
       />
 
       {/* Cerita singkat, visi, dan misi */}
@@ -68,27 +68,29 @@ export default function AboutPage() {
         <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-balance text-ink sm:text-2xl lg:text-3xl">
-              Digital, tapi rasanya seperti dibantu teman
+              Kamu paham bisnisnya, kami buatkan sistemnya
             </h2>
             <div className="mt-3 space-y-3 lg:mt-4 lg:space-y-4 text-md lg:text-base text-pretty text-muted">
               <p>
-                Banyak bisnis sudah berjalan baik, tapi pesanannya masih dicatat manual,
-                laporannya disusun satu per satu, dan pelanggannya sulit menemukan mereka
-                di Google.
+                Bisnis kamu sudah jalan, pelanggan pun ada. Tapi pesanan masih
+                dicatat satu per satu, laporan memakan banyak waktu, dan calon
+                pelanggan sulit menemukan kamu di Google.
               </p>
               <p>
-                mydigipals hadir untuk membereskan itu bersama kamu. Kamu yang paling paham
-                bisnisnya, kami yang membuat sistemnya. Didampingi seperti teman,
-                dikerjakan secara profesional.
+                Disinilah mydigipals hadir sebagai teman. Kamu yang paling paham
+                bisnismu, cukup ceritakan kebutuhannya dan kami yang buatkan
+                sistemnya. Ngobrolnya santai, pengerjaannya tetap profesional.
               </p>
             </div>
           </div>
-          <PalsDiagram />
+          <OrderFlowIllustration />
         </div>
         <dl className="mt-8 grid gap-6 border-t border-line pt-6 lg:mt-12 lg:pt-8 sm:grid-cols-2 lg:gap-12">
           {direction.map((item) => (
             <div key={item.title}>
-              <dt className="text-sm font-semibold text-neon-cyan">{item.title}</dt>
+              <dt className="text-sm font-semibold text-neon-cyan">
+                {item.title}
+              </dt>
               <dd className="mt-2 text-md lg:text-base font-semibold text-pretty text-ink">
                 {item.text}
               </dd>
@@ -101,8 +103,12 @@ export default function AboutPage() {
         <dl className="grid gap-6 sm:grid-cols-2 lg:gap-x-12 lg:gap-y-8">
           {promises.map((promise) => (
             <div key={promise.title}>
-              <dt className="text-md lg:text-base font-semibold text-ink">{promise.title}</dt>
-              <dd className="mt-2 max-w-md text-sm text-pretty text-muted">{promise.text}</dd>
+              <dt className="text-md lg:text-base font-semibold text-ink">
+                {promise.title}
+              </dt>
+              <dd className="mt-2 max-w-md text-sm text-pretty text-muted">
+                {promise.text}
+              </dd>
             </div>
           ))}
         </dl>
@@ -145,7 +151,9 @@ export default function AboutPage() {
                 <h3 className="text-md lg:text-base font-semibold text-ink transition-colors group-hover:text-neon">
                   {service.title}
                 </h3>
-                <p className="text-sm text-pretty text-muted">{service.summary}</p>
+                <p className="text-sm text-pretty text-muted">
+                  {service.summary}
+                </p>
                 <span className="mt-1 text-sm font-semibold text-neon-cyan lg:mt-0">
                   Lihat detail
                 </span>
