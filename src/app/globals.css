@@ -205,6 +205,112 @@
   }
 }
 
+/* --- Gerak: ilustrasi pesanan di halaman Tentang Kami --- */
+
+/* Satu putaran: chat masuk, titik berjalan ke laptop, pesanan tercatat, lalu balasan terkirim.
+   Gaya dasarnya adalah keadaan akhir, jadi tanpa animasi semuanya langsung tampil.
+   Berhenti selama kursor di atas ilustrasi. Ubah --order-loop untuk mengatur kecepatannya. */
+@keyframes order-chat {
+  0%, 3% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  8%, 95% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 0.625rem = lebar titik, supaya titik mulai tepat di tepi HP. */
+@keyframes order-dot {
+  0%, 12% {
+    opacity: 0;
+    transform: translateX(calc(-100% + 0.625rem));
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(calc(-100% + 0.625rem));
+  }
+  32%, 95% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes order-row {
+  0%, 32% {
+    opacity: 0;
+  }
+  38%, 95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes order-count-old {
+  0%, 32% {
+    opacity: 1;
+  }
+  38%, 95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes order-reply {
+  0%, 46% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  52%, 95% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .order-flow {
+    --order-loop: 8s;
+
+    .order-chat {
+      animation: order-chat var(--order-loop) infinite;
+    }
+
+    .order-dot {
+      animation: order-dot var(--order-loop) infinite;
+    }
+
+    .order-row {
+      animation: order-row var(--order-loop) infinite;
+    }
+
+    .order-count-old {
+      animation: order-count-old var(--order-loop) infinite;
+    }
+
+    .order-reply {
+      animation: order-reply var(--order-loop) infinite;
+    }
+
+    &:hover * {
+      animation-play-state: paused;
+    }
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
